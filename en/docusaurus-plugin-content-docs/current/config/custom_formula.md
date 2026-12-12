@@ -5,12 +5,12 @@ sidebar_position: 7
 
 This command allows you to create a custom [Mathjs](https://mathjs.org/) formula, which serves as a "template". This template will automatically replace the values between brackets `[]`.
 
-Custom formulas can be created in two ways:
-- Either by a user for each server via the command `/settings custom_formula`
-- Or by an administrator for the server via the command `/admin custom_formula`
+Custom formulas are set on the [dashboard](./index.md), at two levels:
+- By an administrator, for the whole server: **Rolls** tab, **Dice behaviour** section.
+- By each player, for themselves: **Personal** tab of a server, or the [My account](./user%20settings/account.md) page for a default everywhere.
 
 :::info
-If a custom formula is created by an administrator for the server, it will take precedence over the one created by a user.
+The server formula takes priority over the player's one.
 :::
 
 ## Syntax
@@ -35,24 +35,4 @@ The dice can be used both in the custom formula and in the rolled die. For examp
 
 ## Configuration
 
-:::usage
-**`/settings custom_formula configure (formula)`** *or* **`/admin custom_formula configure (formula)`**
-- `formula`: The custom formula to use. It must be a valid Mathjs formula, with the `$` symbol to represent the value between brackets `[]`.
-:::
-
-If the `formula` option is left empty, the custom formula will be deleted for the user or the server.
-
-During configuration, the formulas are checked against the Mathjs rules. If the formula is not valid, an error message will be displayed.
-
-:::tip
-The administrative command `/admin custom_formula` works in the same way.
-:::
-
-## Display
-
-:::usage
-**`/settings custom_formula display`**
-**`/admin custom_formula display`**
-:::
-
-Allows you to display the custom formula currently configured for the user or server. If no formula is configured, an error message will be displayed.
+Type the formula in the **Custom formula** field, then save. The field is checked while typing: a formula invalid for Mathjs is flagged and can't be saved. Clear the field to remove the formula.

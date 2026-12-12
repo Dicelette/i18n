@@ -1,6 +1,6 @@
 ---
 title: Context Menu
-sidebar_position: 3
+sidebar_position: 5
 ---
 
 :::tip
@@ -11,9 +11,9 @@ To open a context menu, right-click (or long press on mobile) on a message, then
 
 This command allows you to generate a direct link to a roll result from the bot. Useful for sharing a specific result in another channel or with another user.
 
-This command can be customized in two ways:
-- Per user, for each server, using `/settings create_link`
-- Per server, by administrators, using `/admin create_link`
+The link format is customized on the [dashboard](./index.md), in the **Result link's template** section:
+- Per server, by administrators: **Rolls** tab.
+- Per player, for each server: **Personal** tab.
 
 :::important
 The server format takes priority over the user format.
@@ -21,23 +21,18 @@ The server format takes priority over the user format.
 
 ## Format
 
-:::usage
-**`/admin create_link format [final] (results) (dice) (info) (name) (original_dice) (character) (join_results)`**
-- `dice`: The raw dice result, usually `[RES](SIGN)(COMPARISON)`, for example `[29]>=10`.
-- `info`: The information text, such as critical (including custom), failure, or success messages.
-- `name`: The name of the statistic or macro, if one is found.
-- `join_results`: The text used to join multiple results together.
-- `results`: A list that contains the combination of `dice` and `info`, joined using the `join_results` variable.
-- `final`: The final format that combines variables to build the link.
-- `original_dice`: The original dice rolled, for example `1d100`.
-- `character`: The name of the character who rolled the dice.
-:::
+The section holds the following fields:
+- **Final format**: combines the other variables to build the link.
+- **Result line format** (`results`): combination of `dice`, `info` and `original dice`, joined by the separator.
+- **Result separator**: text used to join several results.
+- **Sub-formats**:
+  - **Dice**: the raw dice result, usually `[RES](SIGN)(COMPARISON)`, for example `[29]>=10`.
+  - **Info**: the information text (criticals, including custom ones, failure or success).
+  - **Stat name**: the name of the statistic or macro, if any.
+  - **Original dice**: the rolled dice, for example `1d100`.
+  - **Character**: the name of the character who rolled.
 
-:::warning
-Discord does not allow trailing (or leading) spaces in options. If you want to add a space at the beginning or end of a variable, use `\s` to represent a space.
-:::
-
-When variables are left empty, default values are used.
+When fields are left empty, default values are used. The **Reset** button restores the default format.
 
 ### Variables
 
@@ -63,16 +58,16 @@ It is also possible to associate specific functions with these variables by addi
 
 These options are applied in the order in which they are written. For example, `{{name:short:upper}}` will give the initials in uppercase.
 
-These variables can only be used in the corresponding format fields, not in the `final` field.
+These variables can only be used in the corresponding format fields, not in the final format.
 
 #### Results (`{{results}}`)
-The `{{results}}` variable is actually a list joined using the variable `join_results`. This variable **can only** contain:
+The `{{results}}` variable is actually a list joined by the result separator. This variable **can only** contain:
 - `{{dice}}`
 - `{{info}}`
 - `{{original_dice}}`
 
 #### Final
-The `final` variable may only contain `{{results}}`, `{{link}}`, and `{{name}}`.
+The final format may only contain `{{results}}`, `{{link}}`, `{{name}}` and `{{character}}`.
 
 ![Variable Diagram](../assets/variable_diagram.png)
 
@@ -89,25 +84,3 @@ By default, the format is defined as follows:
 - Character: `{{character}}`
 
 Which gives: ``[[__Name__ :  Critical Failure - `[29] ⩾ 10`]](<https://discord.com/channels/guildId/channelId/messageId>)``
-
-
-## Display
-
-:::usage
-**`/admin create_link display`**
-:::
-
-Displays the list of the current link formats for the server, along with an example based on the following format:
-
-```
-__**Character**__ (<@000000000000000000>)  (\`>= 11\`):
-[__Nom__]
-  **Critical Failure** — \`1d100\` ⟶ \`[29]\` = \`[29] ⩾ 10\`
-```
-
-## Reset
-:::usage
-**`/admin create_link reset`**
-:::
-
-Remove the configuration and reset the link format to default values.

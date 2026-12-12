@@ -1,77 +1,25 @@
 ---
 title: Snippets
 sidebar_position: 2
-credit: neantderthals
 ---
-The ==snippets== are reusable dices that aren’t tied to a specific character or model.
-They can be created and used by the users to simply frequents dice roll without needing to configure a model.
+==Snippets== are reusable dice tied neither to a character nor to a template. They make frequent rolls simpler, without any template setup.
 
 :::important
-The statistics aren’t taken into account in the snippets as they aren’t tied to a character. However, the [attributes](attributes.md) are.
+Statistics aren't supported in snippets, as they aren't tied to a character. [Attributes](attributes.md) are, as long as they are saved.
 :::
 
-:::danger
-The [attributs](./attributes.md) can be used in a snippet as long as the attributes has been already saved.
-:::
+## Managing snippets
 
+Snippets are managed in the **Snippets** section of the **Personal** tab of the [dashboard](../index.md):
+- **Add**: type a **Name** and a **Dice** (for example `1d20+5`), then click **+**. If the name already exists, the dice is updated.
+- **Edit** or **Delete**: directly in the list.
+- **Export**: downloads your snippets as JSON, to back them up or share them.
+- **Import**: imports a JSON file. Data is **merged** with the existing one: a snippet with the same name is replaced by the file's one.
 
-# Snippets creation
+Each dice is checked: an invalid snippet is flagged and isn't saved.
 
-:::usage
-**`/settings snippets create [name] [dice]`**
-- `name` : name of the snippet
-- `dice` : Dice roll expression (ex : `1d20+5`)
-:::
+Don't forget to **Save** once you're done.
 
-If the snippet already exist, it’ll be updated to it’s new value
+## Usage
 
-![create_snippet](../../assets/snippets/create.png)
-
-# Suppression
-
-:::usage
-**`/settings snippets delete [*name]`**
-- `*name` : name of the snippet to delete
-:::
-
-Allow to delete a snippet off the list.
-
-![delete_snippet](../../assets/snippets/delete.png)
-
-# Snippet list
-
-:::usage
-**`/settings snippets lister`**
-:::
-
-Show the list of snippets for the user
-
-![list_snippet](../../assets/snippets/list.png)
-
-# Export snippets
-
-:::usage
-**`/settings snippets export`**
-:::
-
-Allows to export all the snippets from the user in a JSON file to save or share them.
-
-![export_snippet](../../assets/snippets/export.png)
-
-# Import snippets
-
-Importe des snippets depuis un fichier JSON. Cela permet de transférer ou partager facilement des données entre différents serveurs ou comptes.
-Import snippets from a JSON file. This allows easy sharing or transfer of data between servers or accounts.
-
-:::usage
-**`/settings snippets import [file] (?erase)`**
-- `file` : Data JSON of the snippets to import.
-- `?erase` : Replace the existing data instead of fusing them.
-:::
-
-The data will be fused by default. If two snippets have the same name, the new imported snippet with the name will replace the previous one.
-
-During import, snippets will be verified and only the conforms ones will be added.
-
-![import_snippet](../../assets/snippets/import_cmd.png)
-![import_snippet_2](../../assets/snippets/import.png)
+A snippet is rolled with the [`/snippets`](../../usage/model/dice.mdx#snippets-snippets) command.

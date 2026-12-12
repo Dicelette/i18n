@@ -2,28 +2,19 @@
 title: Comment prefix
 sidebar_position: 4
 ---
-By default, you can edit the comment of a roll by replying to the result message with a comment prefixed by `///`. Each user can customize this prefix.
+By default, you can edit the comment of a roll by replying to the result message with a comment prefixed by `///`. Only your own rolls can be edited.
 
-:::usage
-**`/settings prefix_edit_comment configure (prefix)`**
-- `prefix`: The prefix to use to edit comments. It can be any string of characters. Regex are supported.
-:::
-
-When the `prefix` option is left empty, the comment edit prefix is reset to the default value (`///`).
+This prefix is changed in the **Edit comment prefix** field (*General* section of the **Personal** tab, or of the *Player* tab of [My account](./account.md)). Clear the field to go back to the default prefix (`///`).
 
 Regex are supported with the following syntax: `$/regex/flags$`.
 
-:::example[ `$/\({2}(.*)\){2}/$` which will match `((comment))` and replace the comment with `comment` ]
+:::example[ `$/\({2}(.*)\){2}/$` which matches `((comment))` and replaces the comment with `comment` ]
 :::
 
-If you use a regex, there are two possibilities:
-- If you capture a group (`(.*)` in the example), the comment is replaced by the content of the captured group.
-- If you don't capture a group, the comment is replaced by the text matched by the regex, including the text of the regex itself. For example, with the regex `$/\({2}.*\){2}/$`, the comment is replaced by `((comment))` and not by `comment`.
+When using a regex, there are two cases:
+- If you capture a group (`(.*)` in the example), the comment is replaced by the captured group.
+- If you don't capture a group, the comment is replaced by the text matched by the regex, including the regex text. For example, with `$/\({2}.*\){2}/$`, the comment becomes `((comment))` and not `comment`.
 
-## Display
-
-To display the comment edit prefix, you can use the command `/settings prefix_edit_comment display`.
-
-:::tip
-To simplify the display, the regex is shown without its detection delimiters (`$` and `$`). For example, the regex `$/\({2}(.*)\){2}/gm$` is displayed as `/\({2}(.*)\){2}/gm`.
+:::info
+Editing by reply only works on servers with the bot: elsewhere (direct messages, bot added to your account), Discord doesn't send it the messages.
 :::

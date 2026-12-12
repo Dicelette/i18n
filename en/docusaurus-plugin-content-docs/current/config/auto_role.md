@@ -1,18 +1,12 @@
 ---
-title: "Auto Role"
-sidebar_position: 3
+title: Auto-role
+sidebar_position: 8
 ---
 
-:::usage
-**<mark>`/admin auto_role dice`</mark> (@role)**  
-**<mark>`/admin auto_role stats`</mark> (@role)**
-- `@role` : The role to assign during the validation of the dice or stats.
-:::
+The **Automatic roles** section of the **Model** tab of the dashboard automatically gives a role on some actions:
+- **Statistic**: role given when the statistics of a sheet are validated.
+- **Macro**: role given when a die (macro) is added to a sheet.
 
-These commands allow to automatically add role when:
-- A die is added (with <mark>`/admin auto_role dice`</mark>)
-- Stats are validated (with <mark>`/admin auto_role stats`</mark>)
+This is useful to restrict <mark>`/macro`</mark> and <mark>`/dbroll`</mark> to some roles, from Discord's integration settings.
 
-This allows to restrict the usage of <mark>`/macro`</mark> and <mark>`/dbroll`</mark> to the user that have the possibility to use it.
-
-If role is not specified, the auto-role will be disabled.
+Leave a field empty to disable the matching automatic role.

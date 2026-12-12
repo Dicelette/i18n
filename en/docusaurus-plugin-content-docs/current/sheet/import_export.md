@@ -4,7 +4,7 @@ sidebar_position: 4
 ---
 ## Import and Export Data
 
-The following commands allow you to import and export data from and to a CSV file.
+Characters can be imported and exported as CSV, from the [dashboard](../config/index.md) (**Characters › Server** tab) or with the `/import` and `/export` commands.
 
 :::tip About Dice
 It is entirely possible to import specific dice for the command [`/macro`](../usage/model/dice.mdx#macro-macro), but you need to fill in the `dice` column as follows:
@@ -35,13 +35,27 @@ And to disable the error checking rule "Numbers formatted as text or preceded by
 
 ### Import
 
+#### From the dashboard
+
+In the **Characters › Server** tab, the **Import Characters** button opens a window where you can pick a CSV file or paste its content. The columns expected for your template are listed (**Format**).
+
+The **Delete old message** option deletes the message of an already saved character before importing it again, to avoid duplicates.
+
+The number of imported characters and failures is shown at the end, and the import is noted in the [logs channel](../config/logs.md).
+
+#### With the command
+
 :::usage
 **`/import [csv] (delete)`**
 - `csv`: The CSV file to import. It must be in UTF-8-BOM format.
 - `delete`: If a character already exists, this option allows you to delete the old character message before importing. If this option is omitted, the data will be overwritten without deleting the old message.
 :::
 
-The `/import` command allows you to import data from a CSV file. You can download the template using the `/csv` command and fill it with the characters and statistics you wish to import.
+The `/import` command imports data from a CSV file.
+
+:::tip
+The [template generator form](./form.mdx) has a **Download CSV** button giving an empty file with the right columns.
+:::
 
 :::important
 - Imported data will overwrite existing data, but won't delete characters that are not in the CSV file. 
@@ -62,6 +76,8 @@ These columns are optional:
 
 
 ### Export Data
+
+In the **Characters › Server** tab of the dashboard, the **Export characters** button downloads every character of the server as CSV. The `/export` command does the same:
 
 :::usage
 **`/export (private_sheet_only)`**

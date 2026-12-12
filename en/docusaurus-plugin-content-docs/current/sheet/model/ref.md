@@ -1,68 +1,60 @@
 ---
-title: "Commands"
-description: "Command references for creating and editing the character sheet template."
+title: "Managing the template"
+description: "Create, edit and delete the character sheet template from the dashboard."
 sidebar_position: 1
 ---
-## Template Registration
 
-:::usage
-**`/template register [#channel] [file] (#public_channel) (#private_channel) (?update_characters) (?delete_characters)`**
+The template is managed in the **Model** tab of the [dashboard](../../config/index.md). Players without admin rights see it read-only.
 
-- `#channel`: Channel where the template will be sent (used for sheet creation).
-- `[file]`: Previously created JSON file.
-- `#public_channel`: Channel where the character sheets will be published.
-- `#private_character`: Channel for private sheets (see box below).
-- `?update_characters`: Updates all existing character sheets if they exist.
-- `?delete_characters`: Deletes all existing character sheets if they exist.
-  :::
-
-![registration](../../assets/register/cmd_add.png)
-
-:::danger About Private Sheets
-If the sheet is not marked as private but is published in a channel that users don’t normally have access to, they will still be able to view the sheet using the `<mark>/show``</mark>` and `<mark>/graph``</mark>` commands.
+:::info
+The `/template register`, `/template update` and `/template delete` commands were removed in v6: everything happens on the dashboard.
 :::
 
-The embed will be pinned for easier access.
+## Create the template
 
-![embed](../../assets/register/embed_template.png)
+![No template](/assets/v6/modele-vide.png)
 
-:::danger
-You must re-register the template if you want to change the default channel for public or private sheets.
-However, the registered user does **not** need to be re-registered, since the channel and message ID are saved in the database.
+Without a template, the tab offers a **Create a template** button. A window opens, with several tabs:
 
-To move all sheets to another channel, use the [`<mark>/export``</mark>`](../import_export.md) command.
+- **Channels**:
+  - **Template channel** (required): text channel where the bot sends the template message, with the character registration button. The message is pinned.
+  - **Default channel**: channel (text or forum[^1]) where sheets are posted.
+  - **Private channel** (optional): channel for private sheets.
+- **General**: required character name, total of statistics and **forced distribution** (error if the sum of statistics is below the total), dice type, critical success and failure thresholds. See [Dice and criticals](./dice.md).
+- **Statistics**: name, minimum, maximum, or combination of other statistics, and exclusion from the dice type. See [Statistics](./statistics.md).
+- **Macros**: skill dice, name and formula.
+- **Custom criticals**: see [Critics](./critics.md).
+
+The **Import** button fills the form from a JSON file (an exported template, or one made with the [form](../form.mdx)).
+
+Click **Save** to save the template and send its message.
+
+:::danger About private sheets
+If a sheet isn't marked as private but is posted in a channel players normally can't access, they can still see it with <mark>`/display`</mark> and <mark>`/graph`</mark>.
 :::
 
-## Editing
+## Edit the template
 
-To modify the template, you can use the `<mark>/template update</mark>` command.
+The **Edit** button reopens the same window. In the **Channels** tab, two options are added:
+- **Update all server characters**: updates the template information on every existing sheet.
+- **Delete all server characters**: permanently deletes every sheet. Remember to [export](../import_export.md) them first.
 
-This command allows you to upload a new JSON file that will replace the existing template. Unlike the previous command, it retains the different channels.
+The **Export** button downloads the template as JSON.
 
-:::usage
-**`/template update [file] (?update_characters) (?delete_characters)`**
+Changing the default channel doesn't move existing sheets: their channel and message are kept.
 
-- `[file]`: JSON file
-- `?update_characters`: Updates all old character sheets.
-- `?delete_characters`: Deletes all existing character sheets.
-:::
+## Delete the template
 
-![edit](../../assets/register/modif_template.png)
+The **Delete** button removes the template (and its message, if the bot can access it). Existing characters aren't affected.
 
-## Delete
+## Other settings of the tab
 
-Allow to delete the template and all associated data without using the message.
-
-:::usage
-**`/template delete (?delete_characters)`**
-
-- `?delete_characters` : Deletes all existing character sheets.
-:::
-
-:::note
-The message template will be deleted by the command if possible (message not deleted, accessible by the bot…)
-:::
+- **Sheet channels**: default and private channels, editable without reopening the template.
+- [**Automatic roles**](../../config/auto_role.md).
+- [**Self-registration**](../../config/self_registration.md).
 
 ---
 
-`<small>`For more information on field syntax: [see dedicated page](../../introduction/format.mdx).`</small>`
+<small>For more information on the syntax of the fields: [see the dedicated page](../../introduction/format.mdx).</small>
+
+[^1]: With a forum, the bot automatically creates a post for each character, where the player (and administrators) are mentioned.
