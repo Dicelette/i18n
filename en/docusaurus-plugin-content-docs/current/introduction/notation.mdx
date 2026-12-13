@@ -1,0 +1,103 @@
+---
+title: Modifiers and statistics
+sidebar_position: 6
+---
+
+Dicelette v6 uses version 6 of the [RPG Dice Roller](https://dice-roller.github.io/documentation/versions/next/) library. This page sums up the available modifiers, how they live alongside [Dicelette's own notation](./expression.mdx), and how to use statistics in rolls.
+
+:::tip
+Every notation below can be tried in the [playground](./playground.md).
+:::
+
+## Library modifiers
+
+Modifiers stick to the dice, without spaces. The result shows a [symbol](../config/display.md#dice-symbols) next to each affected die.
+
+| Modifier | Notation | Example | Effect |
+|---|---|---|---|
+| Keep | `k`, `kh`, `kl` | `4d6kh3` | Keeps the 3 highest dice (the others are struck through). |
+| Drop | `d`, `dh`, `dl` | `4d10dl2` | Drops the 2 lowest. |
+| Minimum / maximum | `min`, `max` | `4d6min3` | A die can't roll below 3 (or above with `max`). |
+| Explode | `!` | `2d6!` | Rolls and adds a die on each maximum. |
+| Compound | `!!` | `2d6!!` | Re-rolls add up into a single die. |
+| Penetrate | `!p` | `2d6!p` | Each re-roll loses 1. |
+| Batch explosion | `!m` | `2d6!m` | Re-rolls when several dice share a value. |
+| Re-roll | `r`, `ro` | `2d6r<3` | Re-rolls dice under 3 (`ro`: once only). |
+| Unique | `u`, `uo` | `3d10u` | Re-rolls duplicates (`uo`: once only). |
+| Critical success / failure | `cs`, `cf` | `1d20cs>=19` | Flags critical dice (without changing the verdict, see below). |
+| Target (success / failure) | `>`, `<`, `f` | `{5d10>=8}`, `4d6>4f<3` | Counts the dice meeting the target. |
+| Sort | `s`, `sa`, `sd` | `4d6sd` | Sorts the dice. |
+| Map | `map(…)` | `4d6map($$value*2)` | Applies a formula to each die (`$$value`, `$$index`). |
+
+### Compare points, limits and amounts
+
+Most modifiers accept a **compare point**, a **limit** and an **amount**:
+
+- `2d6!>4`: explodes on 5 and 6, instead of the maximum.
+- `d6!1:2`: explodes once (`1`) with at most 2 re-rolls (`:2`).
+- `2d6!2:2>=5`: limit and compare point combined.
+- `6d6r2:3>=4`: re-rolls dice at 4 or more, at most 2 times per die and 3 times in total.
+- `4d6u2>=3`: unique, limited.
+
+### Matching sets (`#`)
+
+A `#` stuck to a modifier looks for **sets of dice with the same value** (pairs, three of a kind…). The number after it sets the size of the set; without a number, every matching die forms one set.
+
+| Example | Effect |
+|---|---|
+| `6d10>=6#2` | Counts pairs of dice at 6 or more. |
+| `4d10cs#2` | Flags pairs of dice as criticals. |
+| `4d6!#2` | Explodes pairs. |
+| `6d6!>=4#` | Explodes sets of dice at 4 or more. |
+| `6d6r#2` | Re-rolls pairs. |
+| `6d6ro>=1#` | Re-rolls every duplicate once. |
+| `4d10>=6=10:2#2` | Target 6 or more; a pair of 10 counts double. |
+
+:::warning
+The `#` of a set must stick to the dice. With a space before it, `#` stays a [global comment](./expression.mdx#shared-unique-rolls-reusing-results), and `3#1d20` at the start of a roll stays a [bulk roll](./expression.mdx#bulk-rolls).
+:::
+
+### Computed amounts, groups and maths
+
+- `(d4)d10`: the number of dice is itself rolled. `3d(d6)`: the number of sides too.
+- `{1d6, 1d8}k1`: group roll, keeps the best.
+- `floor()`, `ceil()`, `round()`, `abs()`, `min()`, `max()`, `%`, `^`…: see the [maths documentation](https://dice-roller.github.io/documentation/guide/notation/maths.html).
+
+## Dicelette comparison or compare point?
+
+A sign (`>`, `>=`, `=`…) can be a **Dicelette comparison** (the total is compared and the bot shows a verdict) or a library **compare point**. The rules:
+
+- A sign stuck to a modifier (`cs`, `cf`, `r`, `ro`, `u`, `uo`, `!`, `!!`, `!p`, `f`, with their limits) belongs to the library: `1d20cs>=19`, `2d6!>4`, `6d6r2:3>=4`.
+- A target followed by a pool modifier belongs to the library: `4d6>4kh2`, `6d10>=6#2`.
+- A lone sign is a Dicelette comparison: `2d6=6`, `4d3>1`, `1d20+3>=15`. A sign after a set too: `6d6!>=4#>=4` explodes the sets then compares the total to 4.
+- A right-hand value holding dice is rolled: `4d6>4d2` compares the total of `4d6` with the one of `4d2`.
+- Between braces, dice are counted instead of comparing the total: `{3d12>20}`. See [Comparators](./expression.mdx#comparators).
+
+:::note
+Library criticals (`cs`, `cf`) only flag the dice. To have the bot show **Critical success** or **Critical failure**, use Dicelette's [`{cs:…}` / `{cf:…}`](./expression.mdx#cs-cf) syntax or the template criticals.
+:::
+
+## Statistics in rolls
+
+A character's statistics (or your [attributes](../config/user%20settings/attributes.md)) can be used in any roll with `$name`: `/roll`, [messages](../usage/message.md), `/dbroll`, `/macro`, `/calc`, snippets, and their `/gm` counterparts.
+
+:::roll[`1d20+$dexterity>=$wisdom` ⟶ **Success** — `1d20+4` ⟶ `[13]+4` = `[17] ⩾ 12`]
+:::
+
+### How it works
+
+- **The notation shows values**, not names: `1d20+$strength` is shown as `1d20+3`. The statistic name appears in the header (`{{stat}}` of the [display template](../config/display.md#variables)).
+- **Fuzzy search**: you don't need the exact name. `$wis` finds `Wisdom`, `$Dextérité` and `$dexterite` find `Dextérité`, and compound names can be shortened word by word: `$phys_r` finds `Physical resistance`.
+- **Anywhere in the roll**: modifier (`1d20+$strength`), comparison (`>=$wisdom`), compare point (`1d20cs>=$threshold`, `2d6r<$x`), number of dice (`($strength)d6`), [shared rolls](./expression.mdx#shared-unique-rolls-reusing-results) (`1d20;&+$strength`), [bulk rolls](./expression.mdx#bulk-rolls) (`3#1d20+$strength`) and `{{…}}` formulas.
+- **Number of dice**: wrap the statistic in parentheses, `($strength)d20`. Without them, `$strengthd20` would be read as a statistic named "strengthd20".
+- An unknown statistic raises an error, unless you set a [replacement value](../config/user%20settings/attributes.md#replace-unknown-values).
+
+### Names and limits
+
+Internally, each name is turned into a **key**: lowercase, without accents, and every character other than a letter, a digit or `_` replaced by `_` (`Physical resistance` → `physical_resistance`). A name starting with a digit is prefixed with `_`.
+
+- Two statistics giving the same key are refused in the template: `Raw.Strength` and `Raw_Strength`, or `Agilité` and `agilite`.
+- Values must be **numbers**.
+- `$$value` and `$$index` are library variables (in `map(…)`), never statistics.
+- In a dice type or a custom critical formula, a lone `$` stays the value of the statistic used (see [Syntax](./format.mdx)).
+- Avoid hyphens `-` in names: `$raw-strength` reads as "raw minus strength". Write `$raw_strength` instead.

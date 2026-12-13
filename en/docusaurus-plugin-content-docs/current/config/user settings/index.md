@@ -1,15 +1,18 @@
 ---
-title: Per user 
+title: Personal settings
+sidebar_position: 1
 ---
-The command `/settings` allow to configure parameters for yourself, as a user (non-administrator).
+Every player (admin or not) can set their own settings in the **Personal** tab of a server on the [dashboard](../index.md).
 
-It’s possible to configure :
-- [Snippets](./snippets.md) : Reusable dices not tied to a character sheet or a model.
-- [The link created by the contextual menu](../context_menu.md)
-- [Attributes](./attributes.md) : A sub-system of statistics that can be used as shortcuts in roll formulas and that automatically resolve during the roll.
-- [A custom formula](../custom_formula.md): A reusable Mathjs formula that automatically replaces a dice with this formula.
-- [The prefix to edit the roll comments](./comment_prefix.md) : The prefix to use to edit the comment of a roll by replying to its result.
+![Personal tab](../../assets/v6/dashboard-personnel.png)
 
-You can manage them on the dashboard.
+You can configure:
+- [A custom formula](../custom_formula.md): a Mathjs formula that automatically transforms your rolls. The server's one takes priority.
+- [The comment edit prefix](./comment_prefix.md): the prefix used to edit the comment of a roll by replying to its result.
+- [Snippets](./snippets.md): reusable dice, not tied to a character sheet or a template.
+- [Attributes](./attributes.md): values usable like statistics in your rolls, resolved when rolling.
+- [The link created by the context menu](../context_menu.md).
 
-The parameters are instantiated per server and per user, which means that each user can have their own parameters on each server.
+Settings are saved **per server and per player**: each player can have different settings on each server.
+
+To set defaults that apply everywhere, or settings for rolls made outside servers (direct messages, bot added to your account), use the [My account](./account.md) page.

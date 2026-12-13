@@ -22,7 +22,7 @@ If a record has statistics, the attributes are added to it, **but** the statisti
 Attributes doesn't allow to enable and use `/dbroll`, `/macro`, `/display` and `/calc` without a configured template.
 :::
 
-# Usage
+## Usage
 
 Unlike [snippets](snippets.md), attributes cannot be used directly. They function as shortcuts (similar to statistics) in the form of keys. In practical terms, this allows the **name** of an attribute to be used in a die roll, prefixed with the `$` symbol.
 
@@ -53,85 +53,32 @@ Attributes are stored globally at the server level and are therefore shared betw
 To be used in a snippet or a macro, an attribute must first be registered.
 :::
 
-# Creating an attribute
+## Managing attributes
 
-:::usage
-**`/settings attribute create [name] [value]`**
-- `name`: Name of the attribute
-- `value`: Number to be recorded
+Attributes are managed in the **Attributes** section of the **Personal** tab of the [dashboard](../index.md), under **Personal attributes**:
+- **Add**: type a **Name** and a **Value**, then click **+**. If the attribute already exists, its value is updated. The value can be a number or a formula combining other attributes: the computed result is shown next to it (`= 22`).
+- **Edit** or **Delete**: directly in the list.
+- **Export**: downloads your attributes as JSON.
+- **Import**: imports a JSON file. Data is **merged**: an attribute with the same name is replaced by the file's one. Only valid attributes are imported.
+
+:::warning
+An attribute name must not contain a hyphen (`-`).
 :::
 
-As with snippets, if the attribute already exists, its value will simply be updated.
+Don't forget to **Save** once you're done.
 
-![](../../assets/attributes/create.png)
+## Replace unknown values
 
-# Deletion
+The **Replace unknown values** field replaces unknown attributes in a roll with a default value. Clear the field to disable the replacement.
 
-:::usage
-**`/settings attributes delete [*name]`**
-- `*name`: Name of the snippet to be deleted
-:::
-
-Allows you to delete an existing attribute from the list of attributes.
-![](../../assets/attributes/delete.png)
-
-# Listing attributes
-
-:::usage
-**`/settings attributes list`**
-:::
-
-Displays the list of existing attributes for the user and the `replace_unknown` value if it is set.
-
-![](../../assets/attributes/list.png)
-
-# Export attributes
-
-:::usage
-**`/settings attributes export`**
-:::
-
-Exports all user's attributes in JSON format so that they can be saved or shared.
-
-![](../../assets/attributes/export.png)
-
-# Import attributes
-
-Imports attributes from a JSON file. This allows you to easily transfer or share data between different servers or accounts.
-
-:::usage
-**`/settings attributes import [file] (?overwrite)`**
-- `file`: JSON data of the attributes to be imported
-- `?overwrite`: Allows you to overwrite the data rather than merge it with the old data.
-:::
-
-By default, the data is merged. If two attributes have the same name, the imported attribute will replace the existing one.
-During import, the attributes are validated and only those that comply will be added.
-
-![](../../assets/attributes/import_1.png)
-![](../../assets/attributes/import_2.png)
-
-# Replace unknown attributes
-
-Allow to replace the unknown attributes in the rolls by a specific value.
-
-:::usage
-**`/settings attributes replace_unknown (value)`**
-- `value`: Value to replace the unknown attributes
-:::
-
-To disable the replacement, simply reuse the command without providing a value.
-
-It is possible to use dice or other attributes, as long as they are recognized in future rolls.
-
-To see the current value, use `/settings attributes list`.
+You can use dice or other attributes, as long as they are known during later rolls.
 
 :::info
-This settings is not verified when saving.
+The value isn't checked when saving.
 :::
 
 :::warning[This option doesn't work with:]
-- `/dbroll` when the roll is linked to a **character sheet** (especially in **expressions**).
-- `/macro` when the macro is linked to a statistic.
+- `/dbroll`: when the roll is linked to a **character sheet** (especially in **expressions**).
+- `/macro`: when the macro is linked to a statistic.
 - `/calc`
 :::

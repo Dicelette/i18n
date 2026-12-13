@@ -1,53 +1,38 @@
 ---
-title: Result's channels
-description: Disable the result's forwarding in threads or send them in specific channel.
-sidebar_position: 2
+title: Result channels
+description: Copy results into threads or a dedicated channel, context links, automatic deletion and hidden rolls.
+sidebar_position: 4
 ---
 
-By default, the bot will copy the dice's results (and other commands)
+These settings are in the **Rolls** tab of the dashboard, sections **Result threads & channel** and **Hidden rolls (GM)**.
 
-It is possible to:
-- Disable the copy totally,
-- Copy the results in a specific channel.
+By default, the bot copies ("logs") roll results into a thread named `🎲`, created in the channel where the roll was made.
 
 :::info
-If the roll is made in a thread prefixed by `🎲`, the result will not be sent in the configured channel or an automatic thread.
+If the roll is made in a thread starting with `🎲`, the result isn't copied anywhere else.
 :::
 
-## Configure the result's channel
+## Result threads & channel
 
-:::usage
-**`/admin result_channel [?disable_thread] (#channel)`**
-- `?disable_thread`: Disable the automatic thread creation for the results.
-- `#channel`: target channel
+- **Disable result threads**: no copy is made. The options below disappear, and automatic deletion is disabled.
+- **Roll results channel**: results are copied into this channel instead of an automatic thread.
+- **Keep the command**: with [direct notation](../usage/message.md), your message is normally replaced by the result. With this option, it is kept and the bot replies to it.
+- **Link to dice's context**: adds to the copy a link to the message before the roll (or to the roll itself if it isn't deleted), to find the scene again.
+- **Link results to logs**: adds to the result a link to its copy.
+- **Auto-deletion**: delay (in seconds, 0 to 3600, 180 by default) before the result is deleted in the original channel. `0` keeps it forever; the copy is always kept.
+
+![Link to the context](/assets/rolls/config/context.png)
+
+:::warning
+If the context message is deleted, the link no longer works.
 :::
 
-- If `disable_thread` is enabled, results are sent to the salon without creating a thread (and auto-delete is disabled).
-- If a salon is specified, results will be sent to a thread in that salon (unless `disable_thread` is enabled).
-- Without arguments, the behavior corresponds to `/admin result_channel true`.
+## Hidden rolls
 
+The **Hidden rolls (GM)** section enables the `hidden` option of the `/roll` and `/gm` commands, which hides a result from the other players.
 
-:::example
-- **Send to a specific channel**: `/admin result_channel #channel`.
-- **Disable automatic creation/result channel**: `/admin result_channel true`
-- **Use automatic thread creation**: `/admin result_channel false`
-:::
+Once **Enable** is checked, the result of a hidden roll is always sent as an [ephemeral message](https://support.discord.com/hc/en-us/articles/1500000580222-Ephemeral-Messages-FAQ): only the roller sees it. Then:
+- **Send via DM** (checked): the result stays ephemeral only, no copy is kept.
+- **Reception channel** (option unchecked): a copy of the result is sent to this channel, for example a GM-only channel.
 
-If the copy is entirely disabled, the [automatic deletion](./display.md#time-before-deletion) of the results will be disabled too.
-
-### Hidden dice
-
-:::usage
-**`/admin hidden_roll [?toggle] (#channel)`**
-- `?toggle`: Enable or disable the hidden rolls.
-- `#channel`: Channel to use to save the hidden rolls
-:::
-
-Enables the `hidden` option for `/gm` and `/roll` commands, and hides the result from other players.
-
-- If a salon is mentioned, it will be used to save the invisible roll.
-- Otherwise, no save is made.
-
-In all cases, the message will be sent in [**ephemeral**](https://support.discord.com/hc/fr/articles/1500000580222-Ephemeral-Messages-FAQ): only the person who rolled the die will see the result.
-
-<small>For more information about the commands syntax, see: [the dedicated page](../introduction/format.mdx).</small>
+<small>For more information on the syntax of the fields: [see the dedicated page](../introduction/format.mdx).</small>

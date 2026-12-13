@@ -11,7 +11,7 @@ sidebar_position: 1
 - `comments` : Optional comments that will overwrite any comments written in the `dice` value.
 - `critical_success`: Overwrite the critical success value. Need to be written with the sign (`>=,<=, ==`, etc.). Will overwrite if the critical success is defined with [the associated syntax](./../introduction/expression.mdx#cs-cf).
 - `critical_failure`: Same as above, but for failure. 
-- `?hidden`: Optional boolean to indicate if the roll should be hidden (cf. [hidden roll](../config/threads.md#hidden-dice)).
+- `?hidden`: Optional boolean to indicate if the roll should be hidden (cf. [hidden roll](../config/threads.md#hidden-rolls)).
 :::
 
 To understand all the dice notations that can be used with the bot (direct, indirect, semi-direct notation), see [this page](./message.md).
@@ -33,6 +33,8 @@ The bot will then create a new thread, prefixed with `🎲`, where it will send 
 ## Karma
 
 The bot will automatically count successful and failed rolls on the server by user. <mark>This only works for dice rolled with the bot with a comparison</mark>, indicating `Failure` or `Success` in the message. Critical are also counted.
+
+Karma can also be browsed, with more details, on the [dashboard](../config/karma.md).
 
 This command allows you to obtain:
 - A leaderboard of the most (or least!) lucky players on the server,
@@ -65,7 +67,7 @@ Options are reserved for administrators :
 :::
 
 :::warning
-Obviously, the karma only works for dice rolled with the bot, and does not work with custom crits that do not match the standard texts `Failure`, `Success`, etc.
+Karma only works for dice rolled with the bot. Custom criticals aren't counted as criticals, but [custom verdict words](../config/display.md#verdict) are recognized.
 :::
 
 ## Choose
@@ -91,7 +93,7 @@ Ask question to the [magic 8ball](https://en.wikipedia.org/wiki/Magic_8_Ball) an
 
 There are several help commands, depending on what you need:
 - `/commands info`: Displays general bot info, including how to roll a die or create a scene.
-- `/commands admin`: Displays administration commands, such as [logs](../config/logs.md) or [result_channel](../config/threads.md#configure-the-results-channel).
+- `/commands admin`: Reminds that configuration happens on the [dashboard](../config/index.md) and lists the remaining administration commands.
 - `/commands register`: Displays specific help for registering a server model and character files, and directs you to [documentation](../sheet/model/index.md).
 - `/commands bug`: Displays a link to create a bug report.
 - `/commands suggestion`: Displays a link to make a suggestion.

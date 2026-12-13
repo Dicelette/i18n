@@ -1,17 +1,10 @@
 ---
-title: Edit's logs and errors
-sidebar_position: 5
+title: Logs of changes and errors
+sidebar_position: 6
 ---
 
-:::usage
-**`/admin logs (#channel)`**
-- `#channel`: Channel to log errors and changes (optional)
-:::
+In the **Server** tab of the dashboard, the **Logs channel** field (*Language & General* section) sets a channel that will receive:
+- every error of the bot on the server;
+- every change made to a character (sheet, statistics, dice, CSV import from the dashboard…).
 
-The `logs` command allows you to set up a channel to:
-- Report all errors,
-- Log any changes made to a character.
-
-Sending the command without the `#channel` argument will remove logging.
-
-<small>For more information about the commands syntax, see: [the dedicated page](../introduction/format.mdx).</small>
+Choose **None** to disable logging.

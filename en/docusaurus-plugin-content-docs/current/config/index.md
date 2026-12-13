@@ -1,70 +1,78 @@
 ---
-title: General configuration
+title: The dashboard
 sidebar_position: 1
 ---
 
-The following commands are restricted by default to members with the <mark>Manage Roles</mark> permission.
+Since v6, **the whole bot configuration is done on the [Dashboard](https://dashboard.dicelette.app/)**. The old settings commands (`/admin …`, `/settings …`, `/template …` and `/csv`) were removed: only two `/admin` subcommands remain.
 
-You can view the current server configuration with the `/admin display` commands :
-:::usage
-- **`/admin display general`**: Display the server's general configuration.
-- **`/admin display template`**: Display the template configuration (links, statistics names, excluded or global dice names), if any.
-:::
-
-> [!info]
-> You can configure the bot directly within the [Dashboard](https://dashboard.dicelette.com/).
-
-## Change language
+## Remaining commands
 
 :::usage
-**`/admin change_language [language]`
-- `[language]`: Language to use (`fr` or `en`)
+**`/admin dashboard`**
 :::
-
-Allow to change the language of the bot, overriding any language configuration (including client) settings.
-
-For the moment, only English and French are available.
-
-## Edit the bot
+Gives the direct link to the server's page on the dashboard.
 
 :::usage
 **`/admin edit_me (nick) (bio) (avatar) (banner)`**
-- `(nick)`: New nickname for the bot on the server.
-- `(bio)`: New biography for the bot.
-- `(avatar)`: New avatar image for the bot, as a file.
-- `(banner)`: New banner image for the bot, as a file.
+- `(nick)`: New nickname of the bot on the server.
+- `(bio)`: New bio of the bot.
+- `(avatar)`: New avatar image, as a file.
+- `(banner)`: New banner image, as a file.
 :::
 
-Allow to set a custom profile for the bot on the server.
+Sets a custom profile for the bot on the server. When a value is not provided, the matching field is reset to its default.
 
-When a value is not provided, the corresponding fields will be reset to default.
-
-## Pity
-
-:::usage
-**`/admin pity (threshold)`**
-- `(threshold)` : Number of fail before pity activation (min: 2)
-:::
-
-Enable the pity on dice rolls: after a certain number of consecutive failures, the bot guarantees automatic success on the next rolls.
-
-How it works: the closer you get to the threshold the greater the probability of activation, starting at 75%. Once the threshold is reached (aka 100%), pity is automatically triggered[^1].
+Both commands are restricted by default to members with the <mark>Manage Roles</mark> permission.
 
 :::tip
-The "pity" is a re-launch of the die (until 100 reroll) until it reach a success. It only works for dice that have a comparison (`XdY+Z>A`).
+The `/import`, `/export` and `/delete_char` commands still exist: see [Import & Export](../sheet/import_export.md) and [Deletion](../sheet/edits/deletion.md).
 :::
+
+## Signing in
+
+1. Go to [dashboard.dicelette.app](https://dashboard.dicelette.app/) and click **Sign in with Discord**.
+2. The **Your servers** page lists the servers where Dicelette is present. You can add favorites, search for a server, or add the bot to a server you administer.
+3. Click a server to open its configuration.
+
+:::info
+The server list is cached for 15 minutes. The **Refresh** button forces an update (after adding the bot, for example).
+:::
+
+## Navigation
+
+A server page is split into three groups, in the left menu (or the ☰ menu on mobile):
+
+| Group | Tab | Content | Access |
+|---|---|---|---|
+| Configuration | **Server** | Language, logs, access restriction, OOC deletion | Admin |
+| | **Rolls** | Dice behaviour, result channels, [roll display](./display.md), hidden rolls, result link | Admin |
+| | **Model** | [Sheet template](../sheet/model/ref.md), sheet channels, automatic roles, self-registration | Admin (read-only for players) |
+| | **Personal** | Your [personal settings](./user%20settings/index.md) on this server | Everyone |
+| Characters | **Server** | Every sheet of the server, CSV import/export | Admin |
+| | **Sheets** | Your own characters | Players with a sheet |
+| Karma | **Leaderboard** / **Bilan** | Luck statistics of the server and your own ([Karma](./karma.md)) | Everyone |
+
+A player without admin rights only sees the tabs that concern them.
+
+Changes are only applied when clicking **Save**, in the bar that appears at the bottom of the screen as soon as a field is changed. **Reset** discards unsaved changes. While changes are unsaved, you can't switch tabs.
+
+## Server tab
+
+![Server tab](../assets/v6/dashboard-serveur.png)
+
+### Dashboard access restriction
+
+By default, members with the <mark>Manage Server</mark> permission can administer the server from the dashboard. The **Authorized roles** field limits this access to members having one of the selected roles.
 
 :::warning
-To prevent cheating, the consecutive failure counter is cached for so-called "trivial" comparisons, with timestamps to identify consecutive failure.
-A trivial comparison is always a success or a failure, whatever the outcome of the roll (ex: `1d20>100` is always a failure).
-
-However, trivial comparisons may be counted if the message is not detected within the allocated time (one minute). This is rare, but it is recommended that you:
-- Do not overuse trivial comparisons.
-- Increase the pity threshold to limit the risk of cheating.
+When this option is active, members with "Manage Server" lose access by default: remember to give them one of the selected roles. Server administrators always have access, and are the only ones able to change this setting.
 :::
 
-To disable the pity system, simply enter the command without any parameters.
+### Language & General
 
-<small>For more information about the commands syntax, see: [the dedicated page](../introduction/format.mdx).</small>
+- **Language**: language of the bot on the whole server, overriding the Discord client language (French or English).
+- **Logs channel**: see [Logs](./logs.md).
 
-[^1]: You can found the probability code [here](https://github.com/Dicelette/discord-dicelette/blob/07e3be0ac67a4c6971f0b553d69d53026428691f/packages/bot/src/commands/admin/configuration/pity.ts#L37-L64).
+### OOC message deletion
+
+See [OOC message deletion](./strip_ooc.md).

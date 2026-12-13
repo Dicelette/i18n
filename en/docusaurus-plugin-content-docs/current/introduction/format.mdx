@@ -83,7 +83,9 @@ import { CL} from "@site/src/components/utils.tsx";
 
 - **<mark>`$stat`</mark>** :
     - <CL>Usage:</CL> Allows to use the value of a statistic.
-    - <CL>Where:</CL> In dice rolls (in `/roll`, [the messages](../usage/message.md) et `/mj roll`) as well as in expressions.
+    - <CL>Where:</CL> In dice rolls (in `/roll`, [the messages](../usage/message.md) and `/gm roll`) as well as in expressions.
+    - To use a statistic as a number of dice, write `($stat)dX` (e.g. `($strength)d20`).
+    - The name can be approximate (`$wis` for `Wisdom`): see [Statistics in rolls](./notation.mdx#statistics-in-rolls).
     :::example [`1d20 + $strength`]
     :::
 
