@@ -7,7 +7,7 @@ The **My account** page of the [dashboard](https://dashboard.dicelette.app/accou
 
 ## Roll display
 
-![My account](/assets/v6/en/compte-affichage.png)
+![My account](../../assets/v6/compte-affichage.png)
 
 Your own [roll display](../display.md) (simple mode or advanced template, verdict words, dice symbols…).
 

@@ -5,7 +5,7 @@ sidebar_position: 7
 
 The **playground** ([playground.dicelette.app](https://playground.dicelette.app)) lets you roll any dice and see exactly how the bot would show the result on Discord, without signing in or a server. It is the place to try a notation, a custom critical or a [display template](../config/display.md) before using it.
 
-![Playground](/assets/v6/en/playground.png)
+![Playground](../assets/v6/playground.png)
 
 ## Rolling
 
@@ -37,7 +37,7 @@ The following sections open as a sub-page (**Back to configuration** goes back t
 - **Dice symbols**: the [symbol](../config/display.md#dice-symbols) of each effect.
 - **Links and logs**: timestamp, link to the context and link to the saved dice.
 
-![Display sub-page](/assets/v6/sous-page-affichage.png)
+![Display sub-page](../assets/v6/sous-page-affichage.png)
 
 :::note
 The playground configuration isn't saved: it is lost when leaving the page. To apply it to a server, copy the same settings into the [dashboard](../config/index.md).
@@ -47,4 +47,4 @@ The playground configuration isn't saved: it is lost when leaving the page. To a
 
 On a small screen, the configuration is hidden: the floating **Configuration** button, bottom right, opens the panel on the side.
 
-![Configuration button on mobile](/assets/v6/en/playground-mobile.png)
+![Configuration button on mobile](../assets/v6/playground-mobile.png)

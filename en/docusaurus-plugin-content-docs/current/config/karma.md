@@ -9,7 +9,7 @@ Karma is shown in the **Karma** group of the [dashboard](./index.md), or with th
 
 ## Leaderboard
 
-![Leaderboard](/assets/v6/karma-classement.png)
+![Leaderboard](../assets/v6/karma-classement.png)
 
 - **Server statistics**: total number of rolls and players, then the total and average per player of successes, failures, critical successes and critical failures.
 - **Leaderboard** of the players:
@@ -20,7 +20,7 @@ Karma is shown in the **Karma** group of the [dashboard](./index.md), or with th
 
 ## Bilan
 
-![Bilan](/assets/v6/karma-bilan.png)
+![Bilan](../assets/v6/karma-bilan.png)
 
 Your own karma on the server: number of rolls, successes, failures and criticals with their percentage, and your current streaks and records.
 
@@ -38,7 +38,7 @@ This action can't be undone.
 
 The share button of the leaderboard, of a player or of the bilan copies a public link. Public pages (`/karma/<server>/leaderboard` and `/karma/<server>/<player>`) can be viewed without signing in, and show a preview when shared on Discord.
 
-![Public karma page](/assets/v6/karma-public.png)
+![Public karma page](../assets/v6/karma-public.png)
 
 ## What is counted
 

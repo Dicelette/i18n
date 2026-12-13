@@ -58,7 +58,7 @@ Changes are only applied when clicking **Save**, in the bar that appears at the 
 
 ## Server tab
 
-![Server tab](/assets/v6/en/dashboard-serveur.png)
+![Server tab](../assets/v6/dashboard-serveur.png)
 
 ### Dashboard access restriction
 

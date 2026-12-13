@@ -4,7 +4,7 @@ sidebar_position: 1
 ---
 Every player (admin or not) can set their own settings in the **Personal** tab of a server on the [dashboard](../index.md).
 
-![Personal tab](/assets/v6/en/dashboard-personnel.png)
+![Personal tab](../../assets/v6/dashboard-personnel.png)
 
 You can configure:
 - [A custom formula](../custom_formula.md): a Mathjs formula that automatically transforms your rolls. The server's one takes priority.

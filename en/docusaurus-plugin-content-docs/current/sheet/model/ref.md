@@ -12,7 +12,7 @@ The `/template register`, `/template update` and `/template delete` commands wer
 
 ## Create the template
 
-![No template](/assets/v6/modele-vide.png)
+![No template](../../assets/v6/modele-vide.png)
 
 Without a template, the tab offers a **Create a template** button. A window opens, with several tabs:
 

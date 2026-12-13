@@ -17,7 +17,7 @@ The display is the server's one for everyone: there is no per-player display on 
 
 ## Simple mode
 
-![Simple mode](/assets/v6/en/affichage-simple.png)
+![Simple mode](../assets/v6/affichage-simple.png)
 
 ### Roll header
 
@@ -60,7 +60,7 @@ With both options on, the line only holds the verdict and the total.
 
 The dice details flag the effect of modifiers with a symbol next to the die: `[6!, 3]` for an explosion, `[20▲]` for a critical success, etc.
 
-![Dice symbols](/assets/v6/en/symboles-des.png)
+![Dice symbols](../assets/v6/symboles-des.png)
 
 Each symbol can be replaced by any text or emoji. An empty field keeps the default symbol, and the 👁 icon **hides** it completely. The number in parentheses tells how many symbols are changed.
 
@@ -89,7 +89,7 @@ Dropped dice (`kh`, `dl`…) are always struck through: the symbol is only added
 
 ## Advanced mode (template)
 
-![Advanced mode](/assets/v6/en/affichage-avance.png)
+![Advanced mode](../assets/v6/affichage-avance.png)
 
 The advanced mode replaces the header and line options with **a single template** describing the whole message. Values are **raw**: write the markdown around them yourself (`**bold**`, `*italic*`, `` `code` ``, `> quote`, `-# small text`…).
 
@@ -107,7 +107,7 @@ The default template:
 
 The **?** button of the field opens the list of variables.
 
-![Variables help](/assets/v6/en/aide-variables.png)
+![Variables help](../assets/v6/aide-variables.png)
 
 **Message** (once):
 
