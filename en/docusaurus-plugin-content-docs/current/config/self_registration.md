@@ -7,6 +7,7 @@ The **Self-registration** section of the **Model** tab of the dashboard lets pla
 
 - **Allow self-registration**: enables the option.
 - **Sheets validated by a moderator**: a player's sheet is only created once a moderator (with the "Manage Roles" permission) validates it.
+  - **Validation requests channel**: channel where requests are sent, mentioning the moderator roles. Without it, they go to the logs channel, then to the server's safety alerts channel, and as a last resort by DM to the server owner.
 - **Disallow choosing the sheet channel**: players can't choose the channel where their sheet is sent.
 
 Moderators can still register characters for others, send them to different channels and register private characters.
