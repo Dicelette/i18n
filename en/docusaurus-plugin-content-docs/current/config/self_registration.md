@@ -6,7 +6,8 @@ sidebar_position: 9
 The **Self-registration** section of the **Model** tab of the dashboard lets players who can access the template message register their **own public** characters. Private characters can't be registered by players.
 
 - **Allow self-registration**: enables the option.
-- **Moderation channel** (optional): channel used to moderate the players' registrations.
+- **Sheets validated by a moderator**: a player's sheet is only created once a moderator (with the "Manage Roles" permission) validates it.
+- **Disallow choosing the sheet channel**: players can't choose the channel where their sheet is sent.
 
 Moderators can still register characters for others, send them to different channels and register private characters.
 
